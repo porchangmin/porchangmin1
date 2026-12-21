@@ -1,0 +1,1753 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แบบประเมินความพึงพอใจการจัดกิจกรรมวันส่งท้ายปีเก่า ต้อนรับปีใหม่ และวันเด็ก</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Sarabun -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sarabun: ['Sarabun', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#4f46e5',
+                            600: '#4338ca',
+                            700: '#3730a3',
+                            800: '#312e81',
+                            900: '#1e1b4b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: #f1f5f9;
+            color: #1e293b;
+        }
+        /* เส้นประสำหรับกรอกข้อความแบบเอกสารราชการ */
+        .dotted-input {
+            border: none;
+            border-bottom: 1.5px dotted #475569;
+            background: transparent;
+            border-radius: 0;
+            padding: 2px 6px;
+            outline: none;
+            transition: border-color 0.2s, background-color 0.2s;
+        }
+        .dotted-input:focus {
+            border-bottom: 2px solid #4f46e5;
+            background-color: #eef2ff;
+        }
+        .dotted-textarea {
+            width: 100%;
+            border: none;
+            background-color: transparent;
+            background-image: linear-gradient(transparent, transparent 31px, #64748b 31px);
+            background-size: 100% 32px;
+            line-height: 32px;
+            outline: none;
+            resize: none;
+            padding: 0 4px;
+        }
+        .dotted-textarea:focus {
+            background-image: linear-gradient(transparent, transparent 31px, #4f46e5 31px);
+        }
+        /* ช่องสี่เหลี่ยม Checkbox/Radio แบบราชการ */
+        .gov-checkbox {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 1.25rem;
+            height: 1.25rem;
+            border: 1.5px solid #334155;
+            border-radius: 2px;
+            background-color: #fff;
+            display: inline-grid;
+            place-content: center;
+            cursor: pointer;
+            transition: all 0.15s ease-in-out;
+            flex-shrink: 0;
+        }
+        .gov-checkbox::before {
+            content: "";
+            width: 0.75rem;
+            height: 0.75rem;
+            transform: scale(0);
+            transition: 120ms transform ease-in-out;
+            box-shadow: inset 1em 1em #4f46e5;
+            transform-origin: center;
+            clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+        }
+        .gov-checkbox:checked {
+            border-color: #4f46e5;
+            background-color: #eef2ff;
+        }
+        .gov-checkbox:checked::before {
+            transform: scale(1);
+        }
+        /* สไตล์ตารางเอกสารราชการ */
+        .gov-table th, .gov-table td {
+            border: 1px solid #334155;
+        }
+        /* สไตล์หน้ากระดาษ A4 สำหรับพิมพ์ */
+        .a4-page {
+            width: 210mm;
+            min-height: 297mm;
+            padding: 18mm 20mm;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            color: #000;
+            font-size: 14pt;
+            line-height: 1.45;
+            box-sizing: border-box;
+        }
+        .a4-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12pt;
+        }
+        .a4-table th, .a4-table td {
+            border: 1px solid #000;
+            padding: 6px 8px;
+        }
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #print-area, #print-area * {
+                visibility: visible;
+            }
+            #print-area {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                margin: 0;
+                padding: 0;
+                box-shadow: none;
+            }
+            .a4-page {
+                box-shadow: none;
+                margin: 0;
+                width: 100%;
+                min-height: auto;
+                padding: 10mm 15mm;
+            }
+            .no-print {
+                display: none !important;
+            }
+            @page {
+                size: A4 portrait;
+                margin: 10mm;
+            }
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        /* แอนิเมชัน */
+        .fade-in { animation: fadeIn 0.25s ease-in-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Toast Notification Container (แทน alert) -->
+    <div id="toast-container" class="fixed top-4 right-4 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Custom Confirm Modal (แทน confirm) -->
+    <div id="confirm-modal" class="fixed inset-0 z-[90] hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4 no-print">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 fade-in border border-slate-100">
+            <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-4 text-xl">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <h3 id="confirm-title" class="text-lg font-bold text-center text-slate-800 mb-2">ยืนยันการดำเนินการ</h3>
+            <p id="confirm-message" class="text-sm text-center text-slate-600 mb-6">คุณต้องการดำเนินการนี้หรือไม่?</p>
+            <div class="flex gap-3">
+                <button id="confirm-cancel-btn" class="flex-1 py-2.5 px-4 rounded-xl border border-slate-300 text-slate-700 font-semibold hover:bg-slate-50 transition">ยกเลิก</button>
+                <button id="confirm-ok-btn" class="flex-1 py-2.5 px-4 rounded-xl bg-rose-600 text-white font-semibold hover:bg-rose-700 transition shadow-sm">ยืนยัน</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Top Navigation Bar (ซ่อนเมื่ออยู่ใน Respondent Mode) -->
+    <header id="admin-navbar" class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo & Title -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-primary-700 text-white flex items-center justify-center shadow-md">
+                        <i class="fa-solid fa-clipboard-check text-lg"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-sm sm:text-base font-bold text-slate-800 leading-tight">ระบบแบบประเมินกิจกรรมวันปีใหม่และวันเด็ก</h1>
+                        <div class="flex items-center gap-2 text-xs">
+                            <span id="db-status-badge" class="inline-flex items-center gap-1 text-amber-600 font-medium">
+                                <span class="w-2 h-2 rounded-full bg-amber-500"></span> โหมดออฟไลน์ / ตัวอย่าง
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons (Desktop) -->
+                <div class="hidden md:flex items-center gap-2">
+                    <button onclick="openShareModal()" class="px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 text-sm font-semibold transition flex items-center gap-2">
+                        <i class="fa-solid fa-share-nodes"></i> ส่งให้ผู้ประเมิน
+                    </button>
+                    <button onclick="openPrintModal()" class="px-3.5 py-2 rounded-xl bg-primary-600 text-white hover:bg-primary-700 text-sm font-semibold transition shadow-sm flex items-center gap-2">
+                        <i class="fa-solid fa-print"></i> พิมพ์สรุปรายงาน
+                    </button>
+                </div>
+
+                <!-- Mobile Quick Action -->
+                <div class="flex md:hidden items-center gap-1.5">
+                    <button onclick="openShareModal()" title="ส่งให้ผู้ประเมิน" class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center">
+                        <i class="fa-solid fa-share-nodes"></i>
+                    </button>
+                    <button onclick="openPrintModal()" title="พิมพ์สรุปรายงาน" class="w-9 h-9 rounded-xl bg-primary-600 text-white flex items-center justify-center">
+                        <i class="fa-solid fa-print"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <nav class="flex gap-1 overflow-x-auto pb-0 -mb-px scrollbar-hide">
+                <button data-tab="form" onclick="switchTab('form')" class="tab-btn whitespace-nowrap px-4 py-3 text-sm font-semibold border-b-2 border-primary-600 text-primary-700 flex items-center gap-2 transition">
+                    <i class="fa-regular fa-file-lines"></i> แบบฟอร์มประเมิน
+                </button>
+                <button data-tab="dashboard" onclick="switchTab('dashboard')" class="tab-btn whitespace-nowrap px-4 py-3 text-sm font-semibold border-b-2 border-transparent text-slate-600 hover:text-slate-900 flex items-center gap-2 transition">
+                    <i class="fa-solid fa-chart-pie"></i> แดชบอร์ดสรุปผล
+                </button>
+                <button data-tab="records" onclick="switchTab('records')" class="tab-btn whitespace-nowrap px-4 py-3 text-sm font-semibold border-b-2 border-transparent text-slate-600 hover:text-slate-900 flex items-center gap-2 transition">
+                    <i class="fa-solid fa-table-list"></i> รายการข้อมูล
+                    <span id="nav-record-count" class="bg-slate-200 text-slate-700 text-xs px-2 py-0.5 rounded-full">0</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8 no-print">
+
+        <!-- ======================================================= -->
+        <!-- TAB 1: แบบฟอร์มประเมิน (Official Form + Mobile Adaptive) -->
+        <!-- ======================================================= -->
+        <section id="tab-form" class="fade-in">
+            <!-- Respondent Mode Header (แสดงเฉพาะเมื่อเปิด ?mode=respondent) -->
+            <div id="respondent-banner" class="hidden mb-4 bg-gradient-to-r from-primary-700 to-indigo-600 text-white rounded-2xl p-5 shadow-md text-center">
+                <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-2 text-2xl">
+                    <i class="fa-solid fa-clipboard-list"></i>
+                </div>
+                <h2 class="text-xl sm:text-2xl font-bold">แบบประเมินความพึงพอใจ</h2>
+                <p class="text-indigo-100 text-sm mt-1">การจัดกิจกรรมวันส่งท้ายปีเก่า ต้อนรับปีใหม่ และวันเด็ก (กรุณาประเมินตามความเป็นจริง)</p>
+            </div>
+
+            <!-- Paper Document Container -->
+            <div id="evaluation-form-container" class="bg-white rounded-2xl shadow-md border border-slate-200 max-w-4xl mx-auto p-5 sm:p-10 md:p-12">
+                <form id="evaluation-form" novalidate>
+                    <!-- ส่วนหัวเอกสาร -->
+                    <div class="text-center mb-8 pb-6 border-b-2 border-slate-800/10">
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4 tracking-wide">
+                            แบบประเมินความพึงพอใจการจัดกิจกรรมวันส่งท้ายปีเก่า ต้อนรับปีใหม่ และวันเด็ก
+                        </h2>
+                        <div class="flex flex-col sm:flex-row justify-center items-center gap-4 text-base sm:text-lg text-slate-800">
+                            <div class="flex items-center gap-2 w-full sm:w-auto justify-center">
+                                <label for="school-name" class="font-semibold whitespace-nowrap">โรงเรียน</label>
+                                <input type="text" id="school-name" class="dotted-input w-full sm:w-64 text-center font-medium text-primary-900" placeholder="ระบุชื่อโรงเรียน..." value="โรงเรียนบ้านทุ่งศาลา">
+                            </div>
+                            <div class="flex items-center gap-2 w-full sm:w-auto justify-center">
+                                <label for="academic-year" class="font-semibold whitespace-nowrap">ปีการศึกษา</label>
+                                <input type="text" id="academic-year" class="dotted-input w-28 text-center font-medium text-primary-900" placeholder="เช่น 2569" value="2569">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ส่วนที่ 1 ข้อมูลของผู้ตอบแบบประเมิน -->
+                    <div class="mb-8">
+                        <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+                            <span class="bg-slate-800 text-white w-6 h-6 rounded inline-flex items-center justify-center text-sm">1</span>
+                            ส่วนที่ 1 ข้อมูลของผู้ตอบแบบประเมิน
+                        </h3>
+                        <div class="space-y-4 pl-1 sm:pl-8 text-base">
+                            <!-- 1.1 สถานภาพ -->
+                            <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-5">
+                                <span class="font-semibold text-slate-800 min-w-[110px]">1.1 สถานภาพ</span>
+                                <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
+                                    <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                                        <input type="radio" name="status" value="ครู" class="gov-checkbox" required>
+                                        <span>ครู</span>
+                                    </label>
+                                    <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                                        <input type="radio" name="status" value="นักเรียน" class="gov-checkbox" required>
+                                        <span>นักเรียน</span>
+                                    </label>
+                                    <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                                        <input type="radio" name="status" value="ผู้ปกครอง" class="gov-checkbox" required>
+                                        <span>ผู้ปกครอง</span>
+                                    </label>
+                                    <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                                        <input type="radio" name="status" value="อื่นๆ" class="gov-checkbox" required>
+                                        <span>อื่นๆ (ระบุ)</span>
+                                    </label>
+                                    <input type="text" id="status-other" disabled class="dotted-input w-44 text-sm disabled:opacity-40 disabled:cursor-not-allowed" placeholder="ระบุสถานภาพ...">
+                    <p class="text-sm text-slate-500">ภาพรวมความพึงพอใจการจัดกิจกรรมวันส่งท้ายปีเก่า ต้อนรับปีใหม่ และวันเด็ก (อัปเดตอัตโนมัติ)</p>
+                </div>
+                            </div>
+                            <!-- 1.2 เพศ -->
+                            <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-5">
+                                <span class="font-semibold text-slate-800 min-w-[110px]">1.2 เพศ</span>
+                                <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
+                                    <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                                        <input type="radio" name="gender" value="ชาย" class="gov-checkbox" required>
+                                        <span>ชาย</span>
+                                    </label>
+                                    <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                                        <input type="radio" name="gender" value="หญิง" class="gov-checkbox" required>
+                                        <span>หญิง</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ส่วนที่ 2 แบบประเมินความพึงพอใจ -->
+                    <div class="mb-8">
+                        <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-2 flex items-center gap-2">
+                            <span class="bg-slate-800 text-white w-6 h-6 rounded inline-flex items-center justify-center text-sm">2</span>
+                            ส่วนที่ 2 แบบประเมินความพึงพอใจในการดำเนินโครงการวันสำคัญ
+                        </h3>
+                        <p class="text-sm text-slate-600 pl-1 sm:pl-8 mb-4">
+                            โปรดทำเครื่องหมาย <span class="font-bold text-primary-700">&#10003;</span> หรือเลือกระดับคะแนนที่ตรงกับความพึงพอใจของท่านมากที่สุด (5 = มากที่สุด, 4 = มาก, 3 = ปานกลาง, 2 = น้อย, 1 = น้อยมาก)
+                        </p>
+
+                        <!-- DESKTOP MATRIX TABLE (>= md) -->
+                        <div class="hidden md:block overflow-x-auto">
+                            <table class="gov-table w-full border-collapse text-sm sm:text-base">
+                                <thead>
+                                    <tr class="bg-slate-100 text-slate-900">
+                                        <th rowspan="2" class="p-3 text-center w-12">ข้อ</th>
+                                        <th rowspan="2" class="p-3 text-left">รายการประเมิน</th>
+                                        <th colspan="5" class="p-2 text-center">ระดับความพึงพอใจ</th>
+                                        <th rowspan="2" class="p-3 text-center w-36">หมายเหตุ</th>
+                                    </tr>
+                                    <tr class="bg-slate-50 text-xs font-semibold text-slate-700">
+                                        <th class="p-2 w-16 text-center">5<br>มากที่สุด</th>
+                                        <th class="p-2 w-16 text-center">4<br>มาก</th>
+                                        <th class="p-2 w-16 text-center">3<br>ปานกลาง</th>
+                                        <th class="p-2 w-16 text-center">2<br>น้อย</th>
+                                        <th class="p-2 w-16 text-center">1<br>น้อยมาก</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="desktop-questions-body">
+                                    <!-- Render by JS -->
+                                </tbody>
+                                <tfoot>
+                                    <tr class="bg-slate-100 font-bold text-slate-800">
+                                        <td colspan="2" class="p-3 text-right">รวม (จำนวนข้อที่เลือกแยกตามระดับ)</td>
+                                        <td id="col-sum-5" class="p-2 text-center text-primary-700">0</td>
+                                        <td id="col-sum-4" class="p-2 text-center text-primary-700">0</td>
+                                        <td id="col-sum-3" class="p-2 text-center text-primary-700">0</td>
+                                        <td id="col-sum-2" class="p-2 text-center text-primary-700">0</td>
+                                        <td id="col-sum-1" class="p-2 text-center text-primary-700">0</td>
+                                        <td class="p-2 text-center text-xs text-slate-600">
+                                            ตอบแล้ว <span id="desktop-answered-count" class="font-bold text-primary-700">0</span>/7
+                                        </td>
+                                    </tr>
+                                    <tr class="bg-indigo-50/70 font-bold text-slate-900">
+                                        <td colspan="8" class="p-3 text-center">
+                                            คะแนนรวม: <span id="desktop-total-score" class="text-primary-700 text-lg mx-1">0</span> / 35 คะแนน
+                                            <span class="mx-3 text-slate-300">|</span>
+                                            คะแนนเฉลี่ย: <span id="desktop-avg-score" class="text-primary-700 text-lg mx-1">0.00</span> / 5.00
+                                            <span class="mx-3 text-slate-300">|</span>
+                                            ระดับ: <span id="desktop-level-label" class="text-emerald-700">-</span>
+                                        </td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+
+                        <!-- MOBILE CARD LAYOUT (< md) -->
+                        <div id="mobile-questions-container" class="md:hidden space-y-4">
+                            <!-- Render by JS -->
+                        </div>
+                    </div>
+
+                    <!-- ส่วนที่ 3 ข้อเสนอแนะเพิ่มเติม -->
+                    <div class="mb-8">
+                        <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-3 flex items-center gap-2">
+                            <span class="bg-slate-800 text-white w-6 h-6 rounded inline-flex items-center justify-center text-sm">3</span>
+                            ส่วนที่ 3 ข้อเสนอแนะเพิ่มเติม
+                        </h3>
+                        <div class="pl-1 sm:pl-8">
+                            <textarea id="suggestions-input" rows="3" class="dotted-textarea text-base text-slate-800" placeholder="พิมพ์ข้อเสนอแนะเพิ่มเติม เพื่อนำไปปรับปรุงการจัดโครงการในครั้งต่อไป..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- ส่วนที่ 4 คำอธิบายระดับความพึงพอใจ -->
+                    <div class="mb-8 bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5">
+                        <h3 class="text-sm sm:text-base font-bold text-slate-800 mb-2">
+                            ส่วนที่ 4 คำอธิบายระดับความพึงพอใจ
+                        </h3>
+                        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs sm:text-sm text-slate-700">
+                            <div class="flex items-center gap-1.5"><span class="font-bold text-primary-700 w-4">5</span> หมายถึง มากที่สุด</div>
+                            <div class="flex items-center gap-1.5"><span class="font-bold text-primary-700 w-4">4</span> หมายถึง มาก</div>
+                            <div class="flex items-center gap-1.5"><span class="font-bold text-primary-700 w-4">3</span> หมายถึง ปานกลาง</div>
+                            <div class="flex items-center gap-1.5"><span class="font-bold text-primary-700 w-4">2</span> หมายถึง น้อย</div>
+                            <div class="flex items-center gap-1.5"><span class="font-bold text-primary-700 w-4">1</span> หมายถึง น้อยมาก</div>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button Area -->
+                    <div class="flex flex-col sm:flex-row gap-3 justify-center items-center pt-4 border-t border-slate-200">
+                        <button type="button" onclick="resetForm()" class="w-full sm:w-auto px-6 py-3 rounded-xl border border-slate-300 text-slate-700 font-semibold hover:bg-slate-100 transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-rotate-left"></i> ล้างข้อมูล
+                        </button>
+                        <button type="submit" id="submit-btn" class="w-full sm:w-auto px-10 py-3.5 rounded-xl bg-primary-600 text-white font-bold text-lg hover:bg-primary-700 shadow-lg hover:shadow-xl transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i> ส่งแบบประเมิน
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- หน้าจอขอบคุณเมื่อส่งสำเร็จ (Thank You Screen) -->
+            <div id="thank-you-screen" class="hidden max-w-lg mx-auto bg-white rounded-3xl shadow-xl border border-slate-100 p-8 text-center fade-in mt-6">
+                <div class="w-20 h-20 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-5 text-4xl shadow-inner">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-slate-900 mb-2">ส่งแบบประเมินสำเร็จ!</h2>
+                <p class="text-slate-600 mb-6">ขอขอบคุณที่ร่วมแสดงความคิดเห็นเพื่อพัฒนาการจัดทำโครงการวันสำคัญของโรงเรียน</p>
+                
+                <div class="bg-indigo-50 border border-indigo-100 rounded-2xl p-5 mb-6">
+                    <p class="text-sm text-indigo-700 font-medium mb-1">คะแนนความพึงพอใจเฉลี่ยของคุณ</p>
+                    <div class="text-4xl font-bold text-primary-700" id="ty-avg-score">0.00</div>
+                    <div class="text-sm font-semibold text-emerald-700 mt-1" id="ty-level-label">-</div>
+                    <div class="text-xs text-slate-500 mt-1">คะแนนรวม <span id="ty-total-score">0</span> / 35 คะแนน</div>
+                </div>
+
+                <div class="flex flex-col gap-3">
+                    <button onclick="startNextEvaluation()" class="w-full py-3.5 px-6 rounded-xl bg-primary-600 text-white font-bold text-base hover:bg-primary-700 shadow-md transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-plus-circle"></i> ทำแบบประเมินอีกครั้ง (สำหรับผู้ตอบคนถัดไป)
+                    </button>
+                    <button id="ty-dashboard-btn" onclick="switchTab('dashboard')" class="w-full py-3 px-6 rounded-xl bg-slate-100 text-slate-700 font-semibold hover:bg-slate-200 transition">
+                        ดูแดชบอร์ดสรุปผล
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Sticky Live Score Bar (< md) -->
+            <div id="mobile-live-bar" class="md:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-slate-200 px-4 py-3 shadow-[0_-4px_15px_rgba(0,0,0,0.08)] z-30 flex items-center justify-between no-print">
+                <div class="text-xs">
+                    <div class="text-slate-500">ตอบแล้ว <span id="mobile-answered-count" class="font-bold text-primary-700 text-sm">0</span> / 7 ข้อ</div>
+                    <div class="text-slate-700 font-semibold">รวม <span id="mobile-total-score" class="text-primary-700">0</span>/35 คะแนน</div>
+                </div>
+                <div class="text-right">
+                    <div class="text-[11px] text-slate-500">ค่าเฉลี่ย</div>
+                    <div class="text-lg font-bold text-primary-700 leading-none"><span id="mobile-avg-score">0.00</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- TAB 2: แดชบอร์ดสรุปผล (Dashboard)                        -->
+        <!-- ======================================================= -->
+        <section id="tab-dashboard" class="hidden fade-in space-y-6">
+            <!-- Header Row -->
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-800">แดชบอร์ดสรุปผลการประเมิน</h2>
+                    <p class="text-sm text-slate-500">ภาพรวมความพึงพอใจการจัดทำโครงการวันสำคัญ (อัปเดตอัตโนมัติ)</p>
+                </div>
+                <button onclick="openPrintModal()" class="px-4 py-2.5 rounded-xl bg-primary-600 text-white font-semibold text-sm hover:bg-primary-700 shadow-sm flex items-center gap-2 transition">
+                    <i class="fa-solid fa-file-pdf"></i> พิมพ์สรุปรายงาน A4
+                </button>
+            </div>
+
+            <!-- KPI Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-semibold text-slate-500 uppercase">ผู้ตอบแบบประเมินทั้งหมด</p>
+                        <p class="text-2xl font-bold text-slate-900"><span id="kpi-total">0</span> <span class="text-sm font-normal text-slate-500">คน</span></p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-semibold text-slate-500 uppercase">ค่าเฉลี่ยความพึงพอใจรวม</p>
+                        <div class="flex items-baseline gap-2">
+                            <p class="text-2xl font-bold text-slate-900" id="kpi-avg">0.00</p>
+                            <span id="kpi-level" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">-</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+                    <p class="text-xs font-semibold text-slate-500 mb-2">สัดส่วนสถานภาพ</p>
+                    <div id="kpi-status-breakdown" class="space-y-1 text-sm text-slate-700"></div>
+                </div>
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+                    <p class="text-xs font-semibold text-slate-500 mb-2">สัดส่วนเพศ</p>
+                    <div id="kpi-gender-breakdown" class="space-y-1 text-sm text-slate-700"></div>
+                </div>
+            </div>
+
+            <!-- Bar Chart: คะแนนเฉลี่ยรายข้อ 1-7 -->
+            <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+                <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-chart-bar text-primary-600"></i> คะแนนเฉลี่ยรายข้อ (เต็ม 5.00)
+                </h3>
+                <div id="dashboard-bar-chart" class="space-y-4">
+                    <!-- Render by JS -->
+                </div>
+            </div>
+
+            <!-- Comparison Tables -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+                    <h3 class="text-base font-bold text-slate-800 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-user-tag text-indigo-600"></i> เปรียบเทียบแยกตามสถานภาพ
+                    </h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50 text-slate-600 border-b border-slate-200">
+                                    <th class="py-2.5 px-3 font-semibold">สถานภาพ</th>
+                                    <th class="py-2.5 px-3 font-semibold text-center">จำนวน (คน)</th>
+                                    <th class="py-2.5 px-3 font-semibold text-center">ร้อยละ</th>
+                                    <th class="py-2.5 px-3 font-semibold text-center">ค่าเฉลี่ย</th>
+                                    <th class="py-2.5 px-3 font-semibold text-center">ระดับ</th>
+                                </tr>
+                            </thead>
+                            <tbody id="compare-status-body" class="divide-y divide-slate-100"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+                    <h3 class="text-base font-bold text-slate-800 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-venus-mars text-pink-600"></i> เปรียบเทียบแยกตามเพศ
+                    </h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50 text-slate-600 border-b border-slate-200">
+                                    <th class="py-2.5 px-3 font-semibold">เพศ</th>
+                                    <th class="py-2.5 px-3 font-semibold text-center">จำนวน (คน)</th>
+                                    <th class="py-2.5 px-3 font-semibold text-center">ร้อยละ</th>
+                                    <th class="py-2.5 px-3 font-semibold text-center">ค่าเฉลี่ย</th>
+                                    <th class="py-2.5 px-3 font-semibold text-center">ระดับ</th>
+                                </tr>
+                            </thead>
+                            <tbody id="compare-gender-body" class="divide-y divide-slate-100"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Suggestions List -->
+            <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+                <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
+                    <i class="fa-regular fa-comment-dots text-amber-600"></i> ข้อเสนอแนะเพิ่มเติมทั้งหมด
+                </h3>
+                <div id="dashboard-suggestions" class="space-y-3">
+                    <!-- Render by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- TAB 3: รายการข้อมูลที่บันทึก (Data Records)              -->
+        <!-- ======================================================= -->
+        <section id="tab-records" class="hidden fade-in space-y-5">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-800">รายการข้อมูลที่บันทึก</h2>
+                    <p class="text-sm text-slate-500">จัดการ ค้นหา ดูรายละเอียด และส่งออกข้อมูลแบบประเมิน</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="exportCSV()" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 text-sm font-semibold transition flex items-center gap-1.5 shadow-sm">
+                        <i class="fa-solid fa-file-csv"></i> ส่งออก CSV (Excel)
+                    </button>
+                    <button onclick="exportJSON()" class="px-3.5 py-2 rounded-xl bg-slate-700 text-white hover:bg-slate-800 text-sm font-semibold transition flex items-center gap-1.5 shadow-sm">
+                        <i class="fa-solid fa-file-code"></i> ส่งออก JSON
+                    </button>
+                </div>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col sm:flex-row gap-3">
+                <div class="relative flex-1">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                    <input type="text" id="record-search" oninput="renderRecords()" placeholder="ค้นหาตามสถานภาพ, เพศ, โรงเรียน หรือข้อเสนอแนะ..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 focus:border-primary-500 focus:ring-2 focus:ring-primary-100 outline-none text-sm">
+                </div>
+                <select id="record-filter-status" onchange="renderRecords()" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm outline-none focus:border-primary-500">
+                    <option value="">ทุกสถานภาพ</option>
+                    <option value="ครู">ครู</option>
+                    <option value="นักเรียน">นักเรียน</option>
+                    <option value="ผู้ปกครอง">ผู้ปกครอง</option>
+                    <option value="อื่นๆ">อื่นๆ</option>
+                </select>
+            </div>
+
+            <!-- Desktop Table (>= md) -->
+            <div class="hidden md:block bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 text-slate-700 border-b border-slate-200">
+                                <th class="py-3.5 px-4 font-semibold">#</th>
+                                <th class="py-3.5 px-4 font-semibold">วันที่/เวลา</th>
+                                <th class="py-3.5 px-4 font-semibold">สถานภาพ</th>
+                                <th class="py-3.5 px-4 font-semibold">เพศ</th>
+                                <th class="py-3.5 px-4 font-semibold text-center">คะแนนรวม</th>
+                                <th class="py-3.5 px-4 font-semibold text-center">ค่าเฉลี่ย</th>
+                                <th class="py-3.5 px-4 font-semibold">ข้อเสนอแนะ</th>
+                                <th class="py-3.5 px-4 font-semibold text-center">จัดการ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="records-table-body" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Mobile Cards (< md) -->
+            <div id="records-mobile-cards" class="md:hidden space-y-3"></div>
+        </section>
+
+    </main>
+
+    <!-- ======================================================= -->
+    <!-- MODAL: ส่งให้ผู้ประเมิน (Share / Respondent Mode)          -->
+    <!-- ======================================================= -->
+    <div id="share-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4 no-print">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 fade-in">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                    <i class="fa-solid fa-share-nodes text-emerald-600"></i> ส่งแบบประเมินให้ผู้ประเมิน
+                </h3>
+                <button onclick="closeModal('share-modal')" class="text-slate-400 hover:text-slate-600 text-xl"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <p class="text-sm text-slate-600 mb-3">
+                คัดลอกลิงก์ด้านล่างเพื่อส่งให้ครู นักเรียน หรือผู้ปกครอง เมื่อเปิดผ่านลิงก์นี้ระบบจะซ่อนเมนูผู้ดูแลและแสดงเฉพาะหน้าแบบฟอร์มที่ใช้งานง่ายบนมือถือ
+            </p>
+            <!-- คำเตือนเมื่อเปิดผ่านหน้า Preview หรือไฟล์ในเครื่อง -->
+            <div id="share-preview-warning" class="hidden mb-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs leading-relaxed">
+                <i class="fa-solid fa-circle-info mr-1"></i>
+                <strong>หมายเหตุ:</strong> ขณะนี้คุณกำลังเปิดเว็บในโหมดตัวอย่าง (Preview) หรือไฟล์ในเครื่อง ลิงก์นี้จะใช้ส่งให้ผู้อื่นเปิดจากมือถือได้จริงต่อเมื่อนำไฟล์ <code>index.html</code> ไปอัปโหลดขึ้นโฮสต์ออนไลน์ (เช่น GitHub Pages, Netlify, หรือ Vercel) แล้วครับ
+            </div>
+            <div class="flex gap-2 mb-5">
+                <input type="text" id="share-link-input" readonly class="flex-1 px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm text-slate-700 outline-none">
+                <button onclick="copyShareLink()" class="px-4 py-2.5 bg-emerald-600 text-white rounded-xl font-semibold text-sm hover:bg-emerald-700 transition whitespace-nowrap">
+                    <i class="fa-regular fa-copy mr-1"></i> คัดลอก
+                </button>
+            </div>
+            <button onclick="openRespondentModeNow()" class="w-full py-3 rounded-xl bg-primary-600 text-white font-semibold hover:bg-primary-700 transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-mobile-screen-button"></i> ทดลองเปิดหน้าผู้ประเมินทันที
+            </button>
+        </div>
+    </div>
+
+    <!-- ======================================================= -->
+    <!-- MODAL: ดูรายละเอียดรายบุคคล (Detail Modal)                -->
+    <!-- ======================================================= -->
+    <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4 no-print">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] flex flex-col fade-in">
+            <div class="p-5 border-b border-slate-200 flex justify-between items-center">
+                <h3 class="text-lg font-bold text-slate-800">รายละเอียดผลการประเมินรายบุคคล</h3>
+                <button onclick="closeModal('detail-modal')" class="text-slate-400 hover:text-slate-600 text-xl"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="detail-modal-body" class="p-5 overflow-y-auto space-y-4"></div>
+            <div class="p-4 border-t border-slate-200 text-right">
+                <button onclick="closeModal('detail-modal')" class="px-5 py-2 rounded-xl bg-slate-100 text-slate-700 font-semibold hover:bg-slate-200">ปิดหน้าต่าง</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================= -->
+    <!-- MODAL: พิมพ์สรุปรายงานแบบเอกสารราชการไทย (A4)           -->
+    <!-- ======================================================= -->
+    <div id="print-modal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm overflow-y-auto">
+        <div class="min-h-screen flex flex-col lg:flex-row">
+            <!-- Left Control Panel (No Print) -->
+            <div class="w-full lg:w-96 bg-white p-5 sm:p-6 shadow-xl lg:min-h-screen overflow-y-auto no-print flex-shrink-0">
+                <div class="flex justify-between items-center mb-5 pb-3 border-b border-slate-200">
+                    <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                        <i class="fa-solid fa-print text-primary-600"></i> ตั้งค่ารายงาน (A4)
+                    </h3>
+                    <button onclick="closeModal('print-modal')" class="text-slate-400 hover:text-slate-600 text-xl"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+
+                <div class="space-y-4 text-sm">
+                    <!-- Logo Upload -->
+                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                        <label class="block font-semibold text-slate-700 mb-2">โลโก้โรงเรียน (กึ่งกลางด้านบน)</label>
+                        <div class="flex items-center gap-2">
+                            <label class="flex-1 py-2 px-3 bg-white border border-slate-300 rounded-lg text-center cursor-pointer hover:bg-slate-100 transition font-medium">
+                                <i class="fa-solid fa-upload mr-1"></i> อัปโหลดรูปภาพ
+                                <input type="file" id="logo-upload-input" accept="image/png, image/jpeg, image/svg+xml" class="hidden" onchange="handleLogoUpload(event)">
+                            </label>
+                            <button onclick="removeLogo()" id="remove-logo-btn" class="hidden py-2 px-3 bg-rose-50 text-rose-600 border border-rose-200 rounded-lg hover:bg-rose-100">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-1.5">รองรับไฟล์ PNG, JPG, SVG</p>
+                    </div>
+
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">ชื่อเรื่องรายงาน</label>
+                        <input type="text" id="rpt-title" oninput="renderPrintPreview()" value="สรุปผลแบบประเมินความพึงพอใจการจัดกิจกรรมวันส่งท้ายปีเก่า ต้อนรับปีใหม่ และวันเด็ก" class="w-full px-3 py-2 border border-slate-300 rounded-lg outline-none focus:border-primary-500">
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">ชื่อสถานศึกษา</label>
+                        <input type="text" id="rpt-school" oninput="renderPrintPreview()" value="โรงเรียนบ้านทุ่งศาลา" class="w-full px-3 py-2 border border-slate-300 rounded-lg outline-none focus:border-primary-500">
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">สังกัด</label>
+                        <input type="text" id="rpt-affiliation" oninput="renderPrintPreview()" value="สำนักงานเขตพื้นที่การศึกษาประถมศึกษาตรัง เขต 2" class="w-full px-3 py-2 border border-slate-300 rounded-lg outline-none focus:border-primary-500">
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">ปีการศึกษา / วันที่รายงาน</label>
+                        <input type="text" id="rpt-date" oninput="renderPrintPreview()" value="ปีการศึกษา 2569" class="w-full px-3 py-2 border border-slate-300 rounded-lg outline-none focus:border-primary-500">
+                    </div>
+                    <hr class="border-slate-200">
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">ชื่อผู้รับผิดชอบโครงการ</label>
+                        <input type="text" id="rpt-reporter-name" oninput="renderPrintPreview()" value="(นายสมชาย ใจดี)" class="w-full px-3 py-2 border border-slate-300 rounded-lg outline-none focus:border-primary-500">
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">ตำแหน่งผู้รับผิดชอบ</label>
+                        <input type="text" id="rpt-reporter-role" oninput="renderPrintPreview()" value="ครูผู้รับผิดชอบโครงการ" class="w-full px-3 py-2 border border-slate-300 rounded-lg outline-none focus:border-primary-500">
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">ชื่อผู้บริหารสถานศึกษา</label>
+                        <input type="text" id="rpt-director-name" oninput="renderPrintPreview()" value="(นางสาววิไลวรรณ รักเรียน)" class="w-full px-3 py-2 border border-slate-300 rounded-lg outline-none focus:border-primary-500">
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">ตำแหน่งผู้บริหาร</label>
+                        <input type="text" id="rpt-director-role" oninput="renderPrintPreview()" value="ผู้อำนวยการโรงเรียนบ้านทุ่งศาลา" class="w-full px-3 py-2 border border-slate-300 rounded-lg outline-none focus:border-primary-500">
+                    </div>
+
+                    <button onclick="window.print()" class="w-full py-3.5 mt-4 rounded-xl bg-primary-600 text-white font-bold text-base hover:bg-primary-700 shadow-md flex items-center justify-center gap-2 transition">
+                        <i class="fa-solid fa-print"></i> สั่งพิมพ์ / บันทึกเป็น PDF
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Preview Area -->
+            <div class="flex-1 bg-slate-600/80 p-4 sm:p-8 overflow-y-auto flex justify-center">
+                <div id="print-area">
+                    <div id="a4-preview-content" class="a4-page">
+                        <!-- Render by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script type="module">
+        // ============================================================
+        // 1. การตั้งค่าคำถามและเกณฑ์ระดับความพึงพอใจ
+        // ============================================================
+        const QUESTIONS = [
+            "ความเหมาะสมของวัน เวลา และสถานที่จัดงาน",
+            "การประชาสัมพันธ์และแจ้งข่าวสารล่วงหน้า",
+            "ความสะอาด ความปลอดภัย และสิ่งอำนวยความสะดวก",
+            "การแสดง เวที แสง สี เสียง และระยะเวลาดำเนินงาน",
+            "การจับรางวัล/ของที่ระลึก",
+            "ความรู้ ความสนุกสนาน และความพึงพอใจโดยรวม",
+            "กิจกรรมตรงกับกำหนดการของการจัดกิจกรรม"
+        ];
+
+        const SCORE_LABELS = {
+            5: "มากที่สุด",
+            4: "มาก",
+            3: "ปานกลาง",
+            2: "น้อย",
+            1: "น้อยมาก"
+        };
+
+        // แปลงค่าเฉลี่ยเป็นเกณฑ์แปลผล
+        function getSatisfactionLevel(avg) {
+            if (avg >= 4.50) return "มากที่สุด";
+            if (avg >= 3.50) return "มาก";
+            if (avg >= 2.50) return "ปานกลาง";
+            if (avg >= 1.50) return "น้อย";
+            if (avg > 0) return "น้อยมาก";
+            return "-";
+        }
+
+        // คำนวณค่าเบี่ยงเบนมาตรฐาน (S.D.)
+        function calculateSD(values, mean) {
+            if (values.length <= 1) return 0;
+            const sqDiff = values.reduce((acc, v) => acc + Math.pow(v - mean, 2), 0);
+            return Math.sqrt(sqDiff / (values.length - 1));
+        }
+
+        // ============================================================
+        // 2. ข้อมูลตัวอย่างเริ่มต้นอัตโนมัติ (5 ชุด)
+        // ============================================================
+        const DEFAULT_SAMPLES = [
+            {
+                id: "sample-1",
+                school: "โรงเรียนบ้านทุ่งศาลา",
+                academicYear: "2569",
+                status: "ครู",
+                statusOther: "",
+                gender: "หญิง",
+                scores: [5, 5, 4, 5, 5, 5, 5],
+                notes: ["", "", "สถานที่สะอาดเรียบร้อย", "", "", "", ""],
+                suggestions: "นักเรียนให้ความร่วมมือดีมาก กิจกรรมสนุกสนานและสร้างความสุขส่งท้ายปี",
+                createdAt: new Date(Date.now() - 86400000 * 3).toISOString()
+            },
+            {
+                id: "sample-2",
+                school: "โรงเรียนบ้านทุ่งศาลา",
+                academicYear: "2569",
+                status: "นักเรียน",
+                statusOther: "",
+                gender: "ชาย",
+                scores: [4, 4, 4, 5, 5, 5, 4],
+                notes: ["", "", "", "การแสดงสนุกมาก", "อยากได้ของรางวัลเพิ่ม", "", ""],
+                suggestions: "สนุกมากครับ ชอบช่วงจับรางวัลของขวัญปีใหม่และวันเด็ก",
+                createdAt: new Date(Date.now() - 86400000 * 2).toISOString()
+            },
+            {
+                id: "sample-3",
+                school: "โรงเรียนบ้านทุ่งศาลา",
+                academicYear: "2569",
+                status: "นักเรียน",
+                statusOther: "",
+                gender: "หญิง",
+                scores: [5, 5, 5, 5, 4, 5, 5],
+                notes: ["", "", "", "", "", "", ""],
+                suggestions: "เวทีตกแต่งสวยงามมากค่ะ ขนมและของที่ระลึกอร่อยถูกใจมาก",
+                createdAt: new Date(Date.now() - 86400000 * 1).toISOString()
+            },
+            {
+                id: "sample-4",
+                school: "โรงเรียนบ้านทุ่งศาลา",
+                academicYear: "2569",
+                status: "ผู้ปกครอง",
+                statusOther: "",
+                gender: "หญิง",
+                scores: [5, 4, 5, 5, 4, 5, 5],
+                notes: ["", "", "ดูแลความปลอดภัยดี", "", "", "", ""],
+                suggestions: "ขอบคุณคุณครูที่จัดกิจกรรมดีๆ ให้เด็กๆ ได้แสดงออกอย่างมีความสุข",
+                createdAt: new Date(Date.now() - 3600000 * 5).toISOString()
+            },
+            {
+                id: "sample-5",
+                school: "โรงเรียนบ้านทุ่งศาลา",
+                academicYear: "2569",
+                status: "ครู",
+                statusOther: "",
+                gender: "ชาย",
+                scores: [5, 5, 5, 4, 4, 5, 5],
+                notes: ["", "", "", "เสียงลำโพงด้านหลังเบาไปนิด", "", "", ""],
+                suggestions: "ควรตรวจสอบเครื่องเสียงและไมโครโฟนก่อนเริ่มการแสดงอย่างน้อย 30 นาที",
+                createdAt: new Date(Date.now() - 3600000 * 2).toISOString()
+            }
+        ];
+
+        // State หลักของแอปพลิเคชัน
+        let evaluations = [];
+        let uploadedLogoDataUrl = "";
+        let isRespondentMode = false;
+        let currentConfirmCallback = null;
+
+        // Firebase variables
+        let useFirebase = false;
+        let db = null;
+        let auth = null;
+        let appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+
+        // ============================================================
+        // 3. การเริ่มต้น Firebase Firestore (พร้อม Fallback ออฟไลน์)
+        // ============================================================
+        async function initApp() {
+            // ตรวจสอบทั้ง Hash (#respondent) และ URL Parameter (?mode=respondent)
+            const urlParams = new URLSearchParams(window.location.search);
+            const hash = window.location.hash.toLowerCase();
+            if (urlParams.get('mode') === 'respondent' || hash === '#respondent' || hash === '#/respondent') {
+                isRespondentMode = true;
+                applyRespondentMode();
+            }
+
+            // สร้าง UI แบบฟอร์ม
+            renderDesktopFormTable();
+            renderMobileFormCards();
+            bindFormEvents();
+
+            // พยายามเชื่อมต่อ Firebase หากมี __firebase_config
+            if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                try {
+                    const { initializeApp } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js");
+                    const { getAuth, signInAnonymously, signInWithCustomToken } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js");
+                    const { getFirestore, collection, onSnapshot } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js");
+
+                    const firebaseConfig = JSON.parse(__firebase_config);
+                    const app = initializeApp(firebaseConfig);
+                    db = getFirestore(app);
+                    auth = getAuth(app);
+
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+
+                    useFirebase = true;
+                    updateDbStatusBadge(true);
+
+                    // ฟังข้อมูลแบบเรียลไทม์
+                    const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'evaluations');
+                    onSnapshot(colRef, (snapshot) => {
+                        const list = [];
+                        snapshot.forEach(docSnap => {
+                            list.push({ id: docSnap.id, ...docSnap.data() });
+                        });
+                        // ถ้าไม่มีข้อมูลใน DB เลย ให้เติมตัวอย่าง 5 ชุด
+                        if (list.length === 0) {
+                            evaluations = [...DEFAULT_SAMPLES];
+                        } else {
+                            evaluations = list.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+                        }
+                        refreshAllViews();
+                    }, (error) => {
+                        console.error("Firestore error:", error);
+                        fallbackToLocal();
+                    });
+                    return;
+                } catch (err) {
+                    console.warn("Firebase init failed, using fallback mode:", err);
+                }
+            }
+            fallbackToLocal();
+        }
+
+        function fallbackToLocal() {
+            useFirebase = false;
+            updateDbStatusBadge(false);
+            if (evaluations.length === 0) {
+                evaluations = [...DEFAULT_SAMPLES];
+            }
+            refreshAllViews();
+        }
+
+        function updateDbStatusBadge(isOnline) {
+            const badge = document.getElementById('db-status-badge');
+            if (!badge) return;
+            if (isOnline) {
+                badge.className = "inline-flex items-center gap-1 text-emerald-600 font-medium";
+                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> เชื่อมต่อออนไลน์เรียลไทม์`;
+            } else {
+                badge.className = "inline-flex items-center gap-1 text-amber-600 font-medium";
+                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500"></span> โหมดออฟไลน์ / ข้อมูลตัวอย่าง`;
+            }
+        }
+
+        function applyRespondentMode() {
+            document.getElementById('admin-navbar').classList.add('hidden');
+            document.getElementById('respondent-banner').classList.remove('hidden');
+            document.getElementById('ty-dashboard-btn').classList.add('hidden');
+        }
+
+        function refreshAllViews() {
+            document.getElementById('nav-record-count').textContent = evaluations.length;
+            renderDashboard();
+            renderRecords();
+        }
+
+        // ============================================================
+        // 4. การสร้าง UI แบบฟอร์ม (Desktop & Mobile)
+        // ============================================================
+        function renderDesktopFormTable() {
+            const tbody = document.getElementById('desktop-questions-body');
+            tbody.innerHTML = QUESTIONS.map((q, idx) => `
+                <tr class="hover:bg-slate-50/70 transition">
+                    <td class="p-3 text-center font-semibold text-slate-700">${idx + 1}</td>
+                    <td class="p-3 text-slate-800">${q}</td>
+                    ${[5, 4, 3, 2, 1].map(score => `
+                        <td class="p-2 text-center">
+                            <input type="radio" name="q_desktop_${idx}" value="${score}" data-qidx="${idx}" onchange="syncScore(${idx}, ${score})" class="gov-checkbox score-radio" aria-label="ข้อ ${idx+1} ระดับ ${score}">
+                        </td>
+                    `).join('')}
+                    <td class="p-2">
+                        <input type="text" data-note-idx="${idx}" oninput="syncNote(${idx}, this.value)" class="dotted-input w-full text-sm" placeholder="หมายเหตุ...">
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function renderMobileFormCards() {
+            const container = document.getElementById('mobile-questions-container');
+            container.innerHTML = QUESTIONS.map((q, idx) => `
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 shadow-sm">
+                    <div class="font-semibold text-slate-800 text-base mb-3 leading-snug">
+                        <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-primary-600 text-white text-xs font-bold mr-1.5">${idx + 1}</span>
+                        ${q}
+                    </div>
+                    <div class="grid grid-cols-5 gap-1.5 mb-3">
+                        ${[5, 4, 3, 2, 1].map(score => `
+                            <button type="button" onclick="syncScore(${idx}, ${score})" data-mob-q="${idx}" data-mob-score="${score}" class="mob-score-btn py-2.5 px-1 rounded-xl border border-slate-300 bg-white text-slate-700 flex flex-col items-center justify-center transition active:scale-95">
+                                <span class="text-base font-bold leading-none mb-1">${score}</span>
+                                <span class="text-[10px] leading-tight text-center">${SCORE_LABELS[score]}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                    <input type="text" data-mob-note-idx="${idx}" oninput="syncNote(${idx}, this.value)" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-sm outline-none focus:border-primary-500" placeholder="หมายเหตุ (ถ้ามี)...">
+                </div>
+            `).join('');
+        }
+
+        // เก็บคะแนนและหมายเหตุชั่วคราวขณะกรอก
+        let currentScores = [null, null, null, null, null, null, null];
+        let currentNotes = ["", "", "", "", "", "", ""];
+
+        window.syncScore = function(qIdx, score) {
+            currentScores[qIdx] = score;
+            // Sync Desktop radio
+            const dRadio = document.querySelector(`input[name="q_desktop_${qIdx}"][value="${score}"]`);
+            if (dRadio) dRadio.checked = true;
+            // Sync Mobile buttons
+            document.querySelectorAll(`[data-mob-q="${qIdx}"]`).forEach(btn => {
+                const s = parseInt(btn.dataset.mobScore);
+                if (s === score) {
+                    btn.className = "mob-score-btn py-2.5 px-1 rounded-xl border-2 border-primary-600 bg-primary-600 text-white shadow-md flex flex-col items-center justify-center transition active:scale-95";
+                } else {
+                    btn.className = "mob-score-btn py-2.5 px-1 rounded-xl border border-slate-300 bg-white text-slate-700 flex flex-col items-center justify-center transition active:scale-95";
+                }
+            });
+            updateLiveFormSummary();
+        };
+
+        window.syncNote = function(qIdx, val) {
+            currentNotes[qIdx] = val;
+            const dInput = document.querySelector(`[data-note-idx="${qIdx}"]`);
+            if (dInput && dInput.value !== val) dInput.value = val;
+            const mInput = document.querySelector(`[data-mob-note-idx="${qIdx}"]`);
+            if (mInput && mInput.value !== val) mInput.value = val;
+        };
+
+        function updateLiveFormSummary() {
+            const counts = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
+            let total = 0;
+            let answered = 0;
+
+            currentScores.forEach(s => {
+                if (s !== null) {
+                    counts[s]++;
+                    total += s;
+                    answered++;
+                }
+            });
+
+            const avg = answered > 0 ? (total / answered) : 0;
+            const level = answered > 0 ? getSatisfactionLevel(avg) : "-";
+
+            // Desktop
+            [5, 4, 3, 2, 1].forEach(lvl => {
+                document.getElementById(`col-sum-${lvl}`).textContent = counts[lvl];
+            });
+            document.getElementById('desktop-answered-count').textContent = answered;
+            document.getElementById('desktop-total-score').textContent = total;
+            document.getElementById('desktop-avg-score').textContent = avg.toFixed(2);
+            document.getElementById('desktop-level-label').textContent = level;
+
+            // Mobile Live Bar
+            document.getElementById('mobile-answered-count').textContent = answered;
+            document.getElementById('mobile-total-score').textContent = total;
+            document.getElementById('mobile-avg-score').textContent = avg.toFixed(2);
+        }
+
+        function bindFormEvents() {
+            // เปิด/ปิด ช่องพิมพ์ "อื่นๆ (ระบุ)"
+            document.querySelectorAll('input[name="status"]').forEach(radio => {
+                radio.addEventListener('change', (e) => {
+                    const otherInput = document.getElementById('status-other');
+                    if (e.target.value === 'อื่นๆ') {
+                        otherInput.disabled = false;
+                        otherInput.focus();
+                    } else {
+                        otherInput.disabled = true;
+                        otherInput.value = '';
+                    }
+                });
+            });
+
+            // ส่งแบบฟอร์ม
+            document.getElementById('evaluation-form').addEventListener('submit', handleFormSubmit);
+        }
+
+        async function handleFormSubmit(e) {
+            e.preventDefault();
+
+            const statusEl = document.querySelector('input[name="status"]:checked');
+            const genderEl = document.querySelector('input[name="gender"]:checked');
+            const statusOther = document.getElementById('status-other').value.trim();
+
+            if (!statusEl) {
+                showToast("กรุณาเลือกสถานภาพ (ข้อ 1.1)", "error");
+                return;
+            }
+            if (statusEl.value === 'อื่นๆ' && !statusOther) {
+                showToast("กรุณาระบุสถานภาพเพิ่มเติม", "error");
+                document.getElementById('status-other').focus();
+                return;
+            }
+            if (!genderEl) {
+                showToast("กรุณาเลือกเพศ (ข้อ 1.2)", "error");
+                return;
+            }
+
+            const unansweredIdx = currentScores.findIndex(s => s === null);
+            if (unansweredIdx !== -1) {
+                showToast(`กรุณาให้คะแนนประเมินให้ครบ (ยังขาดข้อ ${unansweredIdx + 1})`, "error");
+                return;
+            }
+
+            const newRecord = {
+                id: 'eval-' + Date.now(),
+                school: document.getElementById('school-name').value.trim() || "โรงเรียนบ้านทุ่งศาลา",
+                academicYear: document.getElementById('academic-year').value.trim() || "2569",
+                status: statusEl.value,
+                statusOther: statusEl.value === 'อื่นๆ' ? statusOther : "",
+                gender: genderEl.value,
+                scores: [...currentScores],
+                notes: [...currentNotes],
+                suggestions: document.getElementById('suggestions-input').value.trim(),
+                createdAt: new Date().toISOString()
+            };
+
+            const total = newRecord.scores.reduce((a, b) => a + b, 0);
+            const avg = total / 7;
+
+            if (useFirebase && db) {
+                try {
+                    const { collection, addDoc } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js");
+                    await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'evaluations'), newRecord);
+                    showToast("บันทึกข้อมูลออนไลน์เรียบร้อยแล้ว", "success");
+                } catch (err) {
+                    console.error("Save failed, fallback locally:", err);
+                    evaluations.unshift(newRecord);
+                    refreshAllViews();
+                    showToast("บันทึกข้อมูลในเครื่องเรียบร้อยแล้ว", "success");
+                }
+            } else {
+                evaluations.unshift(newRecord);
+                refreshAllViews();
+                showToast("บันทึกข้อมูลแบบประเมินเรียบร้อยแล้ว", "success");
+            }
+
+            // แสดงหน้าขอบคุณ
+            document.getElementById('ty-total-score').textContent = total;
+            document.getElementById('ty-avg-score').textContent = avg.toFixed(2);
+            document.getElementById('ty-level-label').textContent = `ระดับความพึงพอใจ: ${getSatisfactionLevel(avg)}`;
+
+            document.getElementById('evaluation-form-container').classList.add('hidden');
+            document.getElementById('mobile-live-bar').classList.add('hidden');
+            document.getElementById('thank-you-screen').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        window.resetForm = function() {
+            document.getElementById('evaluation-form').reset();
+            document.getElementById('status-other').disabled = true;
+            currentScores = [null, null, null, null, null, null, null];
+            currentNotes = ["", "", "", "", "", "", ""];
+            document.querySelectorAll('.mob-score-btn').forEach(btn => {
+                btn.className = "mob-score-btn py-2.5 px-1 rounded-xl border border-slate-300 bg-white text-slate-700 flex flex-col items-center justify-center transition active:scale-95";
+            });
+            updateLiveFormSummary();
+        };
+
+        window.startNextEvaluation = function() {
+            window.resetForm();
+            document.getElementById('thank-you-screen').classList.add('hidden');
+            document.getElementById('evaluation-form-container').classList.remove('hidden');
+            document.getElementById('mobile-live-bar').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        // ============================================================
+        // 5. การนำทาง (Tabs & Respondent Mode)
+        // ============================================================
+        window.switchTab = function(tabName) {
+            ['form', 'dashboard', 'records'].forEach(t => {
+                document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName);
+            });
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                if (btn.dataset.tab === tabName) {
+                    btn.className = "tab-btn whitespace-nowrap px-4 py-3 text-sm font-semibold border-b-2 border-primary-600 text-primary-700 flex items-center gap-2 transition";
+                } else {
+                    btn.className = "tab-btn whitespace-nowrap px-4 py-3 text-sm font-semibold border-b-2 border-transparent text-slate-600 hover:text-slate-900 flex items-center gap-2 transition";
+                }
+            });
+            // ซ่อน Live bar ในมือถือถ้าไม่ได้อยู่แท็บ form
+            const liveBar = document.getElementById('mobile-live-bar');
+            if (tabName === 'form' && !document.getElementById('thank-you-screen').classList.contains('hidden') === false) {
+                liveBar.classList.remove('hidden');
+            } else {
+                liveBar.classList.add('hidden');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        window.openShareModal = function() {
+            const url = new URL(window.location.href);
+            // ใช้ #respondent แทน ?mode=respondent เพื่อป้องกันปัญหา Page Not Found
+            url.searchParams.delete('mode');
+            url.hash = 'respondent';
+            document.getElementById('share-link-input').value = url.toString();
+
+            // ตรวจสอบว่าเปิดจากหน้า Preview / Local File หรือไม่ เพื่อแจ้งเตือนผู้ใช้
+            const warnEl = document.getElementById('share-preview-warning');
+            const isLocalOrPreview = window.location.protocol === 'file:' ||
+                                     window.location.protocol === 'blob:' ||
+                                     window.location.href.startsWith('about:') ||
+                                     window.location.hostname === '';
+            if (warnEl) {
+                warnEl.classList.toggle('hidden', !isLocalOrPreview);
+            }
+
+            document.getElementById('share-modal').classList.replace('hidden', 'flex');
+        };
+
+        window.copyShareLink = function() {
+            const input = document.getElementById('share-link-input');
+            input.select();
+            input.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                showToast("คัดลอกลิงก์สำหรับผู้ประเมินแล้ว", "success");
+            } catch (e) {
+                showToast("ไม่สามารถคัดลอกอัตโนมัติได้ กรุณาคัดลอกเอง", "error");
+            }
+        };
+
+        window.openRespondentModeNow = function() {
+            closeModal('share-modal');
+            isRespondentMode = true;
+            applyRespondentMode();
+            switchTab('form');
+        };
+
+        window.closeModal = function(id) {
+            const el = document.getElementById(id);
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        };
+
+        // ============================================================
+        // 6. แดชบอร์ดสรุปผล (Dashboard Rendering)
+        // ============================================================
+        function renderDashboard() {
+            const n = evaluations.length;
+            document.getElementById('kpi-total').textContent = n;
+
+            if (n === 0) {
+                document.getElementById('kpi-avg').textContent = "0.00";
+                document.getElementById('kpi-level').textContent = "-";
+                document.getElementById('kpi-status-breakdown').innerHTML = "<p class='text-slate-400 text-xs'>ไม่มีข้อมูล</p>";
+                document.getElementById('kpi-gender-breakdown').innerHTML = "<p class='text-slate-400 text-xs'>ไม่มีข้อมูล</p>";
+                document.getElementById('dashboard-bar-chart').innerHTML = "<p class='text-slate-400 text-sm text-center py-6'>ยังไม่มีข้อมูลการประเมิน</p>";
+                document.getElementById('compare-status-body').innerHTML = "";
+                document.getElementById('compare-gender-body').innerHTML = "";
+                document.getElementById('dashboard-suggestions').innerHTML = "<p class='text-slate-400 text-sm'>ไม่มีข้อเสนอแนะ</p>";
+                return;
+            }
+
+            // คำนวณค่าเฉลี่ยรวม
+            let sumAll = 0;
+            evaluations.forEach(ev => {
+                sumAll += ev.scores.reduce((a, b) => a + b, 0) / 7;
+            });
+            const overallAvg = sumAll / n;
+            document.getElementById('kpi-avg').textContent = overallAvg.toFixed(2);
+            document.getElementById('kpi-level').textContent = getSatisfactionLevel(overallAvg);
+
+            // สัดส่วนสถานภาพ
+            const statusGroups = { 'ครู': [], 'นักเรียน': [], 'ผู้ปกครอง': [], 'อื่นๆ': [] };
+            const genderGroups = { 'ชาย': [], 'หญิง': [] };
+
+            evaluations.forEach(ev => {
+                const avg = ev.scores.reduce((a, b) => a + b, 0) / 7;
+                if (statusGroups[ev.status]) statusGroups[ev.status].push(avg);
+                if (genderGroups[ev.gender]) genderGroups[ev.gender].push(avg);
+            });
+
+            document.getElementById('kpi-status-breakdown').innerHTML = Object.entries(statusGroups).map(([k, arr]) => `
+                <div class="flex justify-between items-center">
+                    <span>${k}</span>
+                    <span class="font-semibold">${arr.length} คน <span class="text-xs text-slate-400">(${((arr.length/n)*100).toFixed(1)}%)</span></span>
+                </div>
+            `).join('');
+
+            document.getElementById('kpi-gender-breakdown').innerHTML = Object.entries(genderGroups).map(([k, arr]) => `
+                <div class="flex justify-between items-center">
+                    <span>${k}</span>
+                    <span class="font-semibold">${arr.length} คน <span class="text-xs text-slate-400">(${((arr.length/n)*100).toFixed(1)}%)</span></span>
+                </div>
+            `).join('');
+
+            // กราฟแท่งคะแนนเฉลี่ยรายข้อ 1-7
+            document.getElementById('dashboard-bar-chart').innerHTML = QUESTIONS.map((q, idx) => {
+                const vals = evaluations.map(ev => ev.scores[idx]);
+                const mean = vals.reduce((a, b) => a + b, 0) / n;
+                const pct = (mean / 5) * 100;
+                const color = mean >= 4.5 ? 'bg-emerald-500' : mean >= 3.5 ? 'bg-primary-500' : mean >= 2.5 ? 'bg-amber-500' : 'bg-rose-500';
+                return `
+                    <div>
+                        <div class="flex justify-between text-xs sm:text-sm mb-1 gap-2">
+                            <span class="font-medium text-slate-700 truncate">${idx + 1}. ${q}</span>
+                            <span class="font-bold text-slate-900 whitespace-nowrap">${mean.toFixed(2)} <span class="text-xs font-normal text-slate-500">(${getSatisfactionLevel(mean)})</span></span>
+                        </div>
+                        <div class="w-full bg-slate-100 rounded-full h-3.5 overflow-hidden">
+                            <div class="${color} h-3.5 rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // ตารางเปรียบเทียบสถานภาพ
+            document.getElementById('compare-status-body').innerHTML = Object.entries(statusGroups).map(([k, arr]) => {
+                const avg = arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : 0;
+                return `
+                    <tr>
+                        <td class="py-2.5 px-3 font-medium text-slate-800">${k}</td>
+                        <td class="py-2.5 px-3 text-center">${arr.length}</td>
+                        <td class="py-2.5 px-3 text-center">${((arr.length/n)*100).toFixed(1)}%</td>
+                        <td class="py-2.5 px-3 text-center font-bold text-primary-700">${avg.toFixed(2)}</td>
+                        <td class="py-2.5 px-3 text-center text-xs font-semibold text-emerald-700">${arr.length ? getSatisfactionLevel(avg) : '-'}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            // ตารางเปรียบเทียบเพศ
+            document.getElementById('compare-gender-body').innerHTML = Object.entries(genderGroups).map(([k, arr]) => {
+                const avg = arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : 0;
+                return `
+                    <tr>
+                        <td class="py-2.5 px-3 font-medium text-slate-800">${k}</td>
+                        <td class="py-2.5 px-3 text-center">${arr.length}</td>
+                        <td class="py-2.5 px-3 text-center">${((arr.length/n)*100).toFixed(1)}%</td>
+                        <td class="py-2.5 px-3 text-center font-bold text-primary-700">${avg.toFixed(2)}</td>
+                        <td class="py-2.5 px-3 text-center text-xs font-semibold text-emerald-700">${arr.length ? getSatisfactionLevel(avg) : '-'}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            // ข้อเสนอแนะทั้งหมด
+            const suggestions = evaluations.filter(ev => ev.suggestions && ev.suggestions.trim() !== "");
+            if (suggestions.length === 0) {
+                document.getElementById('dashboard-suggestions').innerHTML = "<p class='text-slate-400 text-sm'>ไม่มีข้อเสนอแนะเพิ่มเติม</p>";
+            } else {
+                document.getElementById('dashboard-suggestions').innerHTML = suggestions.map(ev => `
+                    <div class="p-3.5 bg-slate-50 border border-slate-200 rounded-xl flex gap-3 items-start">
+                        <div class="w-8 h-8 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center flex-shrink-0 text-xs mt-0.5">
+                            <i class="fa-solid fa-quote-left"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-slate-800 text-sm">${ev.suggestions}</p>
+                            <p class="text-xs text-slate-400 mt-1">
+                                โดย: ${ev.status}${ev.statusOther ? ` (${ev.statusOther})` : ''} • เพศ${ev.gender}
+                            </p>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // ============================================================
+        // 7. รายการข้อมูลที่บันทึก (Records & Export)
+        // ============================================================
+        window.renderRecords = function() {
+            const keyword = document.getElementById('record-search').value.toLowerCase();
+            const statusFilter = document.getElementById('record-filter-status').value;
+
+            const filtered = evaluations.filter(ev => {
+                const matchStatus = !statusFilter || ev.status === statusFilter;
+                const text = `${ev.status} ${ev.statusOther} ${ev.gender} ${ev.school} ${ev.suggestions}`.toLowerCase();
+                const matchKey = !keyword || text.includes(keyword);
+                return matchStatus && matchKey;
+            });
+
+            // Desktop Table
+            const tbody = document.getElementById('records-table-body');
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="8" class="text-center py-8 text-slate-400">ไม่พบข้อมูลที่ตรงกับการค้นหา</td></tr>`;
+            } else {
+                tbody.innerHTML = filtered.map((ev, idx) => {
+                    const total = ev.scores.reduce((a, b) => a + b, 0);
+                    const avg = (total / 7).toFixed(2);
+                    const dt = new Date(ev.createdAt).toLocaleString('th-TH', { dateStyle: 'short', timeStyle: 'short' });
+                    return `
+                        <tr class="hover:bg-slate-50 transition">
+                            <td class="py-3 px-4 text-slate-500">${idx + 1}</td>
+                            <td class="py-3 px-4 text-xs text-slate-600 whitespace-nowrap">${dt}</td>
+                            <td class="py-3 px-4 font-medium">${ev.status}${ev.statusOther ? ` (${ev.statusOther})` : ''}</td>
+                            <td class="py-3 px-4">${ev.gender}</td>
+                            <td class="py-3 px-4 text-center font-semibold">${total}/35</td>
+                            <td class="py-3 px-4 text-center font-bold text-primary-700">${avg}</td>
+                            <td class="py-3 px-4 max-w-xs truncate text-slate-600 text-xs">${ev.suggestions || '-'}</td>
+                            <td class="py-3 px-4 text-center whitespace-nowrap">
+                                <button onclick="viewDetail('${ev.id}')" class="p-1.5 text-primary-600 hover:bg-primary-50 rounded-lg mr-1" title="ดูรายละเอียด"><i class="fa-solid fa-eye"></i></button>
+                                <button onclick="confirmDelete('${ev.id}')" class="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg" title="ลบรายการ"><i class="fa-solid fa-trash-can"></i></button>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+
+            // Mobile Cards
+            const mContainer = document.getElementById('records-mobile-cards');
+            if (filtered.length === 0) {
+                mContainer.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center text-slate-400 border border-slate-200">ไม่พบข้อมูล</div>`;
+            } else {
+                mContainer.innerHTML = filtered.map(ev => {
+                    const total = ev.scores.reduce((a, b) => a + b, 0);
+                    const avg = (total / 7).toFixed(2);
+                    const dt = new Date(ev.createdAt).toLocaleString('th-TH', { dateStyle: 'short', timeStyle: 'short' });
+                    return `
+                        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-2">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <span class="font-bold text-slate-800">${ev.status}${ev.statusOther ? ` (${ev.statusOther})` : ''}</span>
+                                    <span class="text-xs text-slate-500 ml-1.5">เพศ${ev.gender}</span>
+                                </div>
+                                <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-primary-700 text-xs font-bold">เฉลี่ย ${avg}</span>
+                            </div>
+                            <div class="text-xs text-slate-400">${dt} • คะแนนรวม ${total}/35</div>
+                            ${ev.suggestions ? `<p class="text-xs text-slate-600 bg-slate-50 p-2 rounded-lg border border-slate-100">${ev.suggestions}</p>` : ''}
+                            <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+                                <button onclick="viewDetail('${ev.id}')" class="px-3 py-1.5 rounded-lg bg-primary-50 text-primary-700 text-xs font-semibold"><i class="fa-solid fa-eye mr-1"></i> ดูรายละเอียด</button>
+                                <button onclick="confirmDelete('${ev.id}')" class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-600 text-xs font-semibold"><i class="fa-solid fa-trash-can mr-1"></i> ลบ</button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+        };
+
+        window.viewDetail = function(id) {
+            const ev = evaluations.find(x => x.id === id);
+            if (!ev) return;
+            const total = ev.scores.reduce((a, b) => a + b, 0);
+            const avg = total / 7;
+            document.getElementById('detail-modal-body').innerHTML = `
+                <div class="grid grid-cols-2 gap-3 text-sm bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <div><span class="text-slate-500">สถานภาพ:</span> <strong>${ev.status}${ev.statusOther ? ` (${ev.statusOther})` : ''}</strong></div>
+                    <div><span class="text-slate-500">เพศ:</span> <strong>${ev.gender}</strong></div>
+                    <div><span class="text-slate-500">โรงเรียน:</span> <strong>${ev.school}</strong></div>
+                    <div><span class="text-slate-500">ปีการศึกษา:</span> <strong>${ev.academicYear}</strong></div>
+                </div>
+                <table class="w-full text-sm border-collapse gov-table">
+                    <thead>
+                        <tr class="bg-slate-100">
+                            <th class="p-2 text-center w-10">ข้อ</th>
+                            <th class="p-2 text-left">รายการประเมิน</th>
+                            <th class="p-2 text-center w-20">คะแนน</th>
+                            <th class="p-2 text-left">หมายเหตุ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${QUESTIONS.map((q, i) => `
+                            <tr>
+                                <td class="p-2 text-center">${i + 1}</td>
+                                <td class="p-2">${q}</td>
+                                <td class="p-2 text-center font-bold text-primary-700">${ev.scores[i]}</td>
+                                <td class="p-2 text-xs text-slate-600">${ev.notes?.[i] || '-'}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+                <div class="text-right font-bold text-slate-800">
+                    รวม ${total}/35 คะแนน • เฉลี่ย <span class="text-primary-700 text-lg">${avg.toFixed(2)}</span> (${getSatisfactionLevel(avg)})
+                </div>
+                <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-sm">
+                    <div class="font-bold text-amber-800 mb-1">ข้อเสนอแนะเพิ่มเติม:</div>
+                    <p class="text-slate-700">${ev.suggestions || 'ไม่มีข้อเสนอแนะ'}</p>
+                </div>
+            `;
+            document.getElementById('detail-modal').classList.replace('hidden', 'flex');
+        };
+
+        window.confirmDelete = function(id) {
+            showConfirm("ยืนยันการลบข้อมูล", "คุณต้องการลบแบบประเมินรายการนี้ใช่หรือไม่? การลบไม่สามารถกู้คืนได้", async () => {
+                if (useFirebase && db) {
+                    try {
+                        const { doc, deleteDoc } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js");
+                        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'evaluations', id));
+                        showToast("ลบข้อมูลเรียบร้อยแล้ว", "success");
+                        return;
+                    } catch (e) {
+                        console.warn("Delete remote error:", e);
+                    }
+                }
+                evaluations = evaluations.filter(x => x.id !== id);
+                refreshAllViews();
+                showToast("ลบข้อมูลเรียบร้อยแล้ว", "success");
+            });
+        };
+
+        window.exportCSV = function() {
+            if (evaluations.length === 0) { showToast("ไม่มีข้อมูลสำหรับส่งออก", "error"); return; }
+            const headers = ["ลำดับ", "วันที่บันทึก", "โรงเรียน", "ปีการศึกษา", "สถานภาพ", "ระบุอื่นๆ", "เพศ", ...QUESTIONS.map((q, i) => `ข้อ ${i+1}`), "คะแนนรวม", "ค่าเฉลี่ย", "ข้อเสนอแนะ"];
+            const rows = evaluations.map((ev, idx) => {
+                const total = ev.scores.reduce((a, b) => a + b, 0);
+                const avg = (total / 7).toFixed(2);
+                return [
+                    idx + 1,
+                    new Date(ev.createdAt).toLocaleString('th-TH'),
+                    ev.school,
+                    ev.academicYear,
+                    ev.status,
+                    ev.statusOther || "",
+                    ev.gender,
+                    ...ev.scores,
+                    total,
+                    avg,
+                    `"${(ev.suggestions || "").replace(/"/g, '""')}"`
+                ].join(",");
+            });
+            // ใส่ UTF-8 BOM เพื่อให้ Excel อ่านภาษาไทยไม่เพี้ยน
+            const csvContent = "\uFEFF" + headers.join(",") + "\n" + rows.join("\n");
+            const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.download = `ผลประเมินโครงการวันสำคัญ_${new Date().toISOString().slice(0,10)}.csv`;
+            link.click();
+            showToast("ส่งออกไฟล์ CSV เรียบร้อยแล้ว", "success");
+        };
+
+        window.exportJSON = function() {
+            if (evaluations.length === 0) { showToast("ไม่มีข้อมูลสำหรับส่งออก", "error"); return; }
+            const blob = new Blob([JSON.stringify(evaluations, null, 2)], { type: "application/json" });
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.download = `ผลประเมินโครงการวันสำคัญ_${new Date().toISOString().slice(0,10)}.json`;
+            link.click();
+            showToast("ส่งออกไฟล์ JSON เรียบร้อยแล้ว", "success");
+        };
+
+        // ============================================================
+        // 8. ระบบพิมพ์สรุปรายงานแบบเอกสารราชการไทย (A4)
+        // ============================================================
+        window.openPrintModal = function() {
+            document.getElementById('print-modal').classList.remove('hidden');
+            renderPrintPreview();
+        };
+
+        window.handleLogoUpload = function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(evt) {
+                uploadedLogoDataUrl = evt.target.result;
+                document.getElementById('remove-logo-btn').classList.remove('hidden');
+                renderPrintPreview();
+            };
+            reader.readAsDataURL(file);
+        };
+
+        window.removeLogo = function() {
+            uploadedLogoDataUrl = "";
+            document.getElementById('logo-upload-input').value = "";
+            document.getElementById('remove-logo-btn').classList.add('hidden');
+            renderPrintPreview();
+        };
+
+        window.renderPrintPreview = function() {
+            const title = document.getElementById('rpt-title').value;
+            const school = document.getElementById('rpt-school').value;
+            const affiliation = document.getElementById('rpt-affiliation').value;
+            const dateStr = document.getElementById('rpt-date').value;
+            const reporterName = document.getElementById('rpt-reporter-name').value;
+            const reporterRole = document.getElementById('rpt-reporter-role').value;
+            const directorName = document.getElementById('rpt-director-name').value;
+            const directorRole = document.getElementById('rpt-director-role').value;
+
+            const n = evaluations.length;
+            const countsStatus = { 'ครู': 0, 'นักเรียน': 0, 'ผู้ปกครอง': 0, 'อื่นๆ': 0 };
+            const countsGender = { 'ชาย': 0, 'หญิง': 0 };
+            evaluations.forEach(ev => {
+                if (countsStatus[ev.status] !== undefined) countsStatus[ev.status]++;
+                if (countsGender[ev.gender] !== undefined) countsGender[ev.gender]++;
+            });
+
+            // คำนวณรายข้อ Mean & S.D.
+            const itemStats = QUESTIONS.map((q, idx) => {
+                const vals = evaluations.map(ev => ev.scores[idx]);
+                const mean = n ? vals.reduce((a, b) => a + b, 0) / n : 0;
+                const sd = n ? calculateSD(vals, mean) : 0;
+                return { q, mean, sd, level: n ? getSatisfactionLevel(mean) : '-' };
+            });
+
+            const overallMeans = evaluations.map(ev => ev.scores.reduce((a, b) => a + b, 0) / 7);
+            const totalMean = n ? overallMeans.reduce((a, b) => a + b, 0) / n : 0;
+            const totalSD = n ? calculateSD(overallMeans, totalMean) : 0;
+
+            const suggestionsList = evaluations.filter(ev => ev.suggestions && ev.suggestions.trim() !== "");
+
+            const logoHtml = uploadedLogoDataUrl
+                ? `<img src="${uploadedLogoDataUrl}" alt="Logo" style="height: 80px; margin: 0 auto 10px auto; display: block; object-fit: contain;">`
+                : ``;
+
+            document.getElementById('a4-preview-content').innerHTML = `
+                <div style="text-align: center; margin-bottom: 18px;">
+                    ${logoHtml}
+                    <div style="font-size: 16pt; font-weight: bold;">${title}</div>
+                    <div style="font-size: 14pt; font-weight: bold;">${school}</div>
+                    <div style="font-size: 13pt;">${affiliation}</div>
+                    <div style="font-size: 13pt;">${dateStr}</div>
+                </div>
+
+                <div style="font-weight: bold; margin-bottom: 6px;">ตอนที่ 1 ข้อมูลทั่วไปของผู้ตอบแบบประเมิน (จำนวน ${n} คน)</div>
+                <table class="a4-table" style="margin-bottom: 16px;">
+                    <thead>
+                        <tr style="background-color: #f3f4f6;">
+                            <th style="text-align: left;">รายการ</th>
+                            <th style="width: 100px; text-align: center;">จำนวน (คน)</th>
+                            <th style="width: 100px; text-align: center;">ร้อยละ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td colspan="3" style="font-weight: bold; background: #fafafa;">1.1 สถานภาพ</td></tr>
+                        ${Object.entries(countsStatus).map(([k, v]) => `
+                            <tr>
+                                <td style="padding-left: 24px;">- ${k}</td>
+                                <td style="text-align: center;">${v}</td>
+                                <td style="text-align: center;">${n ? ((v/n)*100).toFixed(2) : '0.00'}</td>
+                            </tr>
+                        `).join('')}
+                        <tr><td colspan="3" style="font-weight: bold; background: #fafafa;">1.2 เพศ</td></tr>
+                        ${Object.entries(countsGender).map(([k, v]) => `
+                            <tr>
+                                <td style="padding-left: 24px;">- ${k}</td>
+                                <td style="text-align: center;">${v}</td>
+                                <td style="text-align: center;">${n ? ((v/n)*100).toFixed(2) : '0.00'}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+
+                <div style="font-weight: bold; margin-bottom: 6px;">ตอนที่ 2 ผลการประเมินความพึงพอใจในการดำเนินโครงการวันสำคัญ</div>
+                <table class="a4-table" style="margin-bottom: 16px;">
+                    <thead>
+                        <tr style="background-color: #f3f4f6;">
+                            <th style="width: 45px; text-align: center;">ข้อ</th>
+                            <th style="text-align: left;">รายการประเมิน</th>
+                            <th style="width: 75px; text-align: center;">ค่าเฉลี่ย<br>(x̄)</th>
+                            <th style="width: 75px; text-align: center;">S.D.</th>
+                            <th style="width: 90px; text-align: center;">ระดับ<br>ความพึงพอใจ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${itemStats.map((st, idx) => `
+                            <tr>
+                                <td style="text-align: center;">${idx + 1}</td>
+                                <td>${st.q}</td>
+                                <td style="text-align: center;">${st.mean.toFixed(2)}</td>
+                                <td style="text-align: center;">${st.sd.toFixed(2)}</td>
+                                <td style="text-align: center;">${st.level}</td>
+                            </tr>
+                        `).join('')}
+                        <tr style="font-weight: bold; background-color: #f3f4f6;">
+                            <td colspan="2" style="text-align: center;">รวมเฉลี่ยทั้งหมด</td>
+                            <td style="text-align: center;">${totalMean.toFixed(2)}</td>
+                            <td style="text-align: center;">${totalSD.toFixed(2)}</td>
+                            <td style="text-align: center;">${n ? getSatisfactionLevel(totalMean) : '-'}</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div style="font-weight: bold; margin-bottom: 4px;">ตอนที่ 3 ข้อเสนอแนะเพิ่มเติม</div>
+                <div style="font-size: 12pt; margin-bottom: 32px; padding-left: 16px;">
+                    ${suggestionsList.length > 0
+                        ? suggestionsList.map((ev, i) => `<div>${i + 1}. ${ev.suggestions}</div>`).join('')
+                        : `<div>- ไม่มีข้อเสนอแนะเพิ่มเติม -</div>`
+                    }
+                </div>
+
+                <table style="width: 100%; border: none; margin-top: 40px; font-size: 13pt;">
+                    <tr>
+                        <td style="width: 50%; text-align: center; vertical-align: top; border: none;">
+                            ลงชื่อ................................................ผู้รายงาน<br>
+                            ${reporterName}<br>
+                            ตำแหน่ง ${reporterRole}
+                        </td>
+                        <td style="width: 50%; text-align: center; vertical-align: top; border: none;">
+                            ลงชื่อ................................................ผู้รับรอง<br>
+                            ${directorName}<br>
+                            ตำแหน่ง ${directorRole}
+                        </td>
+                    </tr>
+                </table>
+            `;
+        };
+
+        // ============================================================
+        // 9. Utilities (Toast & Custom Confirm)
+        // ============================================================
+        function showToast(message, type = "success") {
+            const container = document.getElementById('toast-container');
+            const bg = type === "success" ? "bg-emerald-600" : type === "error" ? "bg-rose-600" : "bg-slate-800";
+            const icon = type === "success" ? "fa-circle-check" : "fa-circle-exclamation";
+            const toast = document.createElement('div');
+            toast.className = `${bg} text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5 text-sm font-medium fade-in pointer-events-auto`;
+            toast.innerHTML = `<i class="fa-solid ${icon}"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = "0";
+                toast.style.transition = "opacity 0.3s";
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function showConfirm(title, message, onOk) {
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-message').textContent = message;
+            currentConfirmCallback = onOk;
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.replace('hidden', 'flex');
+        }
+
+        document.getElementById('confirm-cancel-btn').onclick = () => {
+            document.getElementById('confirm-modal').classList.replace('flex', 'hidden');
+            currentConfirmCallback = null;
+        };
+        document.getElementById('confirm-ok-btn').onclick = () => {
+            document.getElementById('confirm-modal').classList.replace('flex', 'hidden');
+            if (currentConfirmCallback) currentConfirmCallback();
+            currentConfirmCallback = null;
+        };
+
+        // เริ่มทำงานเมื่อโหลดหน้าเว็บเสร็จ
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
